@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Navidad bb, te amo ✨</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #23173d 0%, #0d0918 65%, #06040b 100%);
+      color: #f4effa;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    canvas#snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(216, 180, 254, 0.22);
+      border-radius: 24px;
+      padding: 32px 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      color: #f3e8ff;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(233, 213, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .music-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      color: #fef08a;
+      background: rgba(253, 224, 71, 0.12);
+      border: 1px solid rgba(253, 224, 71, 0.38);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .music-btn:hover { background: rgba(253, 224, 71, 0.22); }
+
+    .star {
+      font-size: 1.9rem;
+      color: #fde047;
+      text-shadow: 0 0 18px rgba(253, 224, 71, 0.85);
+      margin-bottom: 6px;
+      animation: pulse 2.5s infinite ease-in-out;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: #f5d0fe;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #d4c5e2;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .ornaments {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .ornament {
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.22), rgba(88, 28, 135, 0.36));
+      border: 1px solid rgba(233, 213, 255, 0.28);
+      border-radius: 18px;
+      padding: 16px 12px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      color: #faf5ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ornament:hover, .ornament.active {
+      transform: translateY(-3px);
+      border-color: #fde047;
+      box-shadow: 0 0 20px rgba(216, 180, 254, 0.35);
+    }
+
+    .icon { font-size: 1.5rem; }
+    .label { font-size: 0.85rem; font-weight: 500; }
+
+    .message-box {
+      min-height: 175px;
+      background: rgba(15, 10, 28, 0.72);
+      border: 1px solid rgba(253, 224, 71, 0.24);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.28s ease;
+      margin-bottom: 18px;
+    }
+
+    .message-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: #fde047;
+      margin-bottom: 8px;
+    }
+
+    .message-text {
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: #ede9fe;
+    }
+
+    .love-voucher {
+      background: linear-gradient(135deg, rgba(253, 224, 71, 0.12), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin-bottom: 20px;
+    }
+
+    .love-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1a102e;
+      background: linear-gradient(90deg, #fde047, #f5d0fe);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(253, 224, 71, 0.25);
+    }
+
+    .love-btn:active {
+      transform: scale(0.95);
+    }
+
+    .love-counter {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #fef08a;
+    }
+
+    .footer {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: #d8b4fe;
+      line-height: 1.6;
+    }
+
+    .footer strong { color: #fde047; font-weight: 600; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="pill" id="days-pill">💜 Juntos</div>
+      <button class="music-btn" id="music-btn" onclick="toggleMusic()">♪ Melodía navideña: OFF</button>
+    </div>
+
+    <div class="star">✦</div>
+    <h1>Feliz navidad bb, te amo.</h1>
+    <p class="subtitle">
+      Feliz navidad bb, un detalle para el hermoso detalle que es tenerte en mi vida, te amo.
+    </p>
+
+    <div class="ornaments">
+      <button class="ornament" onclick="showMessage(0, this)">
+        <span class="icon">✨</span>
+        <span class="label">1. Hoy</span>
+      </button>
+      <button class="ornament" onclick="showMessage(1, this)">
+        <span class="icon">🗽</span>
+        <span class="label">2. Lejos, no tanto</span>
+      </button>
+      <button class="ornament" onclick="showMessage(2, this)">
+        <span class="icon">💜</span>
+        <span class="label">3. Vos</span>
+      </button>
+      <button class="ornament" onclick="showMessage(3, this)">
+        <span class="icon">🎁</span>
+        <span class="label">4. Vale</span>
+      </button>
+    </div>
+
+    <div class="message-box" id="box">
+      <div class="message-title" id="msg-title">Elegí una luz, princesa ✨</div>
+      <div class="message-text" id="msg-text">
+        Tocá cada tarjeta para abrir lo que te dejé acá, meme.
+      </div>
+    </div>
+
+    <div class="love-voucher">
+      <button class="love-btn" onclick="claimLove()">🎟️ Vale infinito por un "te amo" no dicho</button>
+      <div class="love-counter" id="love-counter">Te amo cobrados: 0 / ∞ (tocá cada vez que quieras uno)</div>
+    </div>
+
+    <div class="footer">
+      Sos el amor de mi vida, te amodoro.<br>
+      <strong>224, today, tomorrow and forever.</strong>
+    </div>
+  </div>
+
+  <script>
+    // Días juntos desde 01/08/2026 (sin mostrar fecha)
+    (function updateDays() {
+      const start = new Date(2026, 7, 1);
+      const now = new Date();
+      const startUTC = Date.UTC(start.getFullYear(), start.getMonth(), start.getDate());
+      const nowUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = Math.max(0, Math.floor((nowUTC - startUTC) / 86400000));
+      document.getElementById('days-pill').textContent = `💜 ${diff} días juntos`;
+    })();
+
+    const messages = [
+      {
+        title: "1. Hoy",
+        text: "Te amo más que a nada, y no quería dejar pasar este momento para hacerte saber lo mucho que me hacés sentir y lo importante que sos para mí. Te amo, te amo, te amo, y no me cansaré de decirlo porque es así, y nunca dejo de sentir que te amo."
+      },
+      {
+        title: "2. Lejos, no tanto",
+        text: "De siempre mi sueño fue pasar una Navidad en Nueva York, y hoy caigo en que vos estás adentro de ese sueño. Hoy estamos lejos, pero no aguanto las ganas de verte y poder cumplir todo con vos, te adoro."
+      },
+      {
+        title: "3. Vos",
+        text: "Me encanta tu risa, tu boquita, tus ojitos profundos, esos dientitos hermosos, esos labios que vos decís finos, pero que me encantan y los besaría tanto que podrían llegar a desaparecer. Te amo toda, toda vos me encantás."
+      },
+      {
+        title: "4. Vale por una tarde de Harry Potter",
+        text: "Justo hoy 25 sale la serie, y quiero que la veamos juntos, porque es algo que siempre me ha gustado y creo que también nos une un poquito. 🪄"
+      }
+    ];
+
+    function showMessage(index, btn) {
+      document.querySelectorAll('.ornament').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+
+      const box = document.getElementById('box');
+      box.style.opacity = 0;
+      setTimeout(() => {
+        document.getElementById('msg-title').textContent = messages[index].title;
+        document.getElementById('msg-text').textContent = messages[index].text;
+        box.style.opacity = 1;
+      }, 170);
+    }
+
+    // Vale infinito de te amo
+    let loveCount = 0;
+    const lovePhrases = [
+      "Te amo, bb 💜",
+      "Te amo más, gordi ✨",
+      "Otro te amo para mi princesa 👑",
+      "Te amo hoy y siempre, meme 💫",
+      "Y siguen sumando, bobis 🥰",
+      "224 — te amo infinito ♾️"
+    ];
+
+    function claimLove() {
+      loveCount++;
+      const phrase = lovePhrases[(loveCount - 1) % lovePhrases.length];
+      document.getElementById('love-counter').textContent =
+        `Te amo cobrados: ${loveCount} / ∞ — "${phrase}"`;
+    }
+
+    // Melodía navideña suave tipo cajita musical
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+
+    const notes = [
+      659.25, 659.25, 659.25, 523.25,
+      659.25, 659.25, 659.25, 523.25,
+      587.33, 587.33, 587.33, 493.88,
+      523.25, 440.00, 392.00, 523.25
+    ];
+    let step = 0;
+
+    function playTone(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.7);
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('music-btn');
+      if (!isPlaying) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        btn.textContent = '♪ Melodía navideña: ON';
+        playTone(notes[step % notes.length]);
+        step++;
+        musicTimer = setInterval(() => {
+          playTone(notes[step % notes.length]);
+          step++;
+        }, 420);
+      } else {
+        isPlaying = false;
+        clearInterval(musicTimer);
+        btn.textContent = '♪ Melodía navideña: OFF';
+      }
+    }
+
+    // Nieve sutil de NY
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const flakes = Array.from({ length: 65 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.3 + 0.7,
+      d: Math.random() * 0.65 + 0.28
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.58)";
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      for (const f of flakes) {
+        f.y += f.d;
+        f.x += Math.sin(f.y * 0.01) * 0.35;
+        if (f.y > height) {
+          f.y = -5;
+          f.x = Math.random() * width;
+        }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>
